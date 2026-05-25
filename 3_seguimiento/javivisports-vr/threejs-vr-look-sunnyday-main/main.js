@@ -29,6 +29,13 @@ container.appendChild(renderer.domElement);
 const vrButtonElement = VRButton.createButton(renderer);
 document.getElementById('vr-button-container').appendChild(vrButtonElement);
 
+// ─── PARCHE DETECTOR DE SESIÓN VR (INICIO AUTOMÁTICO) ──────────────
+renderer.xr.addEventListener('sessionstart', () => {
+    if (!state.running && !state.gameOver) {
+        startGame();
+    }
+});
+
 // ─── CARGA DE TEXTURAS EN ENTORNO ─────────────────────────────────
 const textureLoader = new THREE.TextureLoader();
 textureLoader.load('assets/fondo_360.jpg', tex => { tex.mapping = THREE.EquirectangularReflectionMapping; scene.background = tex; scene.environment = tex; });
@@ -365,7 +372,7 @@ renderer.setAnimationLoop(function () {
             
             if (item.type === 'train') {
                 if (state.playerY < 1.8) hit = true;
-                else if (state.playerY < 2.8) state.playerY = 2.8; // Asistencia matemática de escalada
+                else if (state.playerY < 2.8) state.playerY = 2.8; 
             }
             
             if (item.type === 'barrier' && state.playerY < 0.6) hit = true;
